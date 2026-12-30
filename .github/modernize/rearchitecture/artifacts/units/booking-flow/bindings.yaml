@@ -1,0 +1,27 @@
+unit: booking-flow
+bindings:
+  - type: route-declaration
+    name: "/reservar"
+    source_loc: "README.md:31"
+    target: "BookingFlow"
+    must_appear_in_target: true
+    notes: "Public route: service, staff, slot and customer details."
+  - type: di-registration
+    name: "createSecureAppointment"
+    source_loc: "README.md:31"
+    target: "Supabase server function"
+    must_appear_in_target: true
+    notes: "Atomic availability and reservation validation must not run only in browser code."
+runtime_config:
+  - key: "VITE_SUPABASE_URL"
+    source_loc: "README.md:119"
+    source: env
+    default_value: ""
+    must_appear_in_target: true
+    notes: "Supabase project URL."
+  - key: "VITE_SUPABASE_ANON_KEY"
+    source_loc: "README.md:119"
+    source: env
+    default_value: ""
+    must_appear_in_target: true
+    notes: "Public Supabase key."

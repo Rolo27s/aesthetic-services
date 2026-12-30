@@ -1,0 +1,7 @@
+unit: staff-availability
+commit: false
+candidate_splits:
+  - id: "README.md:43"
+    drivers: [concern_split, data_ownership_split]
+    rationale: "Staff records and availability windows are related but change independently and may be owned by separate features."
+    source_slice: {file: "README.md", lines: [43, 52]}

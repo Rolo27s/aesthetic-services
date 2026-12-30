@@ -1,0 +1,7 @@
+unit: catalog
+commit: false
+candidate_splits:
+  - id: "README.md:31"
+    drivers: [concern_split]
+    rationale: "Public service presentation and booking preselection are cohesive public concerns but may be implemented by separate components."
+    source_slice: {file: "README.md", lines: [31, 42]}

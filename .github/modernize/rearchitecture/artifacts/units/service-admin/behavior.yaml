@@ -1,0 +1,27 @@
+unit: service-admin
+side_effects:
+  - source_loc: "README.md:43"
+    effect: "Create, update or remove public service records."
+    must_preserve: true
+branches:
+  - source_loc: "README.md:43"
+    condition: "Valid service input"
+    behavior: "Persist and refresh the public catalog."
+    must_preserve: true
+  - source_loc: "README.md:43"
+    condition: "Invalid price or name"
+    behavior: "Reject and show validation."
+    must_preserve: true
+error_paths:
+  - source_loc: "README.md:43"
+    trigger: "Unauthorized service mutation"
+    outcome: "Reject by RLS and route guard."
+    contract: "401/403"
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "README.md:43"
+    scope: "One service mutation per request."
+    isolation: "not applicable"
+    must_preserve: false

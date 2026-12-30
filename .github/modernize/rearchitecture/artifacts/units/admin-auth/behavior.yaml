@@ -1,0 +1,27 @@
+unit: admin-auth
+side_effects:
+  - source_loc: "README.md:43"
+    effect: "Create or clear an administrator authentication session."
+    must_preserve: true
+branches:
+  - source_loc: "README.md:43"
+    condition: "Valid administrator session"
+    behavior: "Allow access to protected admin routes."
+    must_preserve: true
+  - source_loc: "README.md:43"
+    condition: "Missing or invalid session"
+    behavior: "Redirect to login or return 401."
+    must_preserve: true
+error_paths:
+  - source_loc: "README.md:43"
+    trigger: "Invalid credentials"
+    outcome: "Reject login without exposing account details."
+    contract: "401 unauthorized"
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "README.md:43"
+    scope: "Authentication only; no business data transaction."
+    isolation: "not applicable"
+    must_preserve: true

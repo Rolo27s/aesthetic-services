@@ -1,0 +1,7 @@
+unit: admin-auth
+commit: false
+candidate_splits:
+  - id: "README.md:43"
+    drivers: [lifecycle_split, nfr_split]
+    rationale: "Login UI and route authorization share session semantics but have different security lifecycles."
+    source_slice: {file: "README.md", lines: [43, 52]}

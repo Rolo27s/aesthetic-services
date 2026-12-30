@@ -1,0 +1,9 @@
+unit: reservation-admin
+bindings:
+  - type: route-declaration
+    name: "/admin/reservas"
+    source_loc: "README.md:43"
+    target: "ReservationAdmin"
+    must_appear_in_target: true
+    notes: "Protected route for calendar and reservation operations."
+runtime_config: []

@@ -1,0 +1,9 @@
+unit: catalog
+bindings:
+  - type: route-declaration
+    name: "/servicios"
+    source_loc: "README.md:31"
+    target: "Catalog"
+    must_appear_in_target: true
+    notes: "Public route lists names and prices."
+runtime_config: []

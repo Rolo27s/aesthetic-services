@@ -1,0 +1,27 @@
+unit: staff-availability
+side_effects:
+  - source_loc: "README.md:43"
+    effect: "Create staff records and change availability or blocked periods."
+    must_preserve: true
+branches:
+  - source_loc: "README.md:43"
+    condition: "Administrator blocks a period"
+    behavior: "Prevent public booking in the blocked period."
+    must_preserve: true
+  - source_loc: "README.md:43"
+    condition: "Staff record is removed"
+    behavior: "Prevent future assignments and preserve historical appointment data."
+    must_preserve: true
+error_paths:
+  - source_loc: "README.md:43"
+    trigger: "Availability update conflicts with existing appointments"
+    outcome: "Reject or require explicit resolution."
+    contract: "409 conflict"
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "README.md:43"
+    scope: "Availability mutation and conflicting appointment validation."
+    isolation: "Database conflict-safe transaction."
+    must_preserve: true

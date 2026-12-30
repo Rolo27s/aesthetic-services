@@ -1,0 +1,35 @@
+unit: payments
+side_effects:
+  - source_loc: "README.md:186"
+    effect: "Create a Stripe Checkout session linked to an appointment."
+    must_preserve: true
+  - source_loc: "README.md:186"
+    effect: "Update payment state after a verified webhook event."
+    must_preserve: true
+branches:
+  - source_loc: "README.md:186"
+    condition: "Payment is completed"
+    behavior: "Mark payment and associated appointment as confirmed."
+    must_preserve: true
+  - source_loc: "README.md:186"
+    condition: "Checkout is canceled or payment fails"
+    behavior: "Keep payment state unsuccessful and do not confirm the appointment."
+    must_preserve: true
+error_paths:
+  - source_loc: "README.md:186"
+    trigger: "Invalid Stripe webhook signature"
+    outcome: "Reject event with 400."
+    contract: "400 invalid signature"
+    must_preserve: true
+  - source_loc: "README.md:186"
+    trigger: "Stripe provider unavailable"
+    outcome: "Return retryable server error."
+    contract: "500 or 503 provider error"
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "README.md:186"
+    scope: "Webhook verification and one-time payment state update."
+    isolation: "Idempotent event processing."
+    must_preserve: true

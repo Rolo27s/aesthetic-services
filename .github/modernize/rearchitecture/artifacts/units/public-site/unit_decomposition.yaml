@@ -1,0 +1,7 @@
+unit: public-site
+commit: false
+candidate_splits:
+  - id: "README.md:31"
+    drivers: [concern_split]
+    rationale: "The public presentation shell and booking entry call-to-action are distinct concerns that can evolve independently."
+    source_slice: {file: "README.md", lines: [31, 42]}

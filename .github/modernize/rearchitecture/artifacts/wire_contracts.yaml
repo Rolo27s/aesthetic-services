@@ -1,0 +1,111 @@
+contracts:
+  - name: "Public service catalog"
+    unit: catalog
+    type: sql
+    stability: frozen
+    source_loc: "README.md:31"
+    contract:
+      method: "SELECT"
+      path: "services"
+      request: "none"
+      response: "Service[]: id, name, price"
+      error: "Supabase error response"
+      auth: "public read"
+    target_contract:
+      method: "publicClient.from('services').select('id,name,price')"
+      notes: "Supabase query only exposes public fields."
+    semantic_divergence: []
+
+  - name: "Secure appointment creation"
+    unit: booking-flow
+    type: rest
+    stability: frozen
+    source_loc: "README.md:31"
+    contract:
+      method: "POST"
+      path: "/api/appointments"
+      request: "serviceId, staffId?, startAt, customer{name,phone,email}"
+      response: "appointmentId, status"
+      error: "400 validation; 409 conflict; 500 internal"
+      auth: "public customer, no account"
+    target_contract:
+      method: "POST /api/appointments"
+      notes: "Atomic availability and appointment creation in Supabase."
+    semantic_divergence:
+      - field: "startAt"
+        issue: "Use ISO-8601 UTC in transport and explicit salon timezone in UI."
+        source_loc: "README.md:31"
+
+  - name: "Admin authentication"
+    unit: admin-auth
+    type: rest
+    stability: frozen
+    source_loc: "README.md:43"
+    contract:
+      method: "GET/POST"
+      path: "/login, /admin/*"
+      request: "email and password"
+      response: "authenticated Supabase session or redirect"
+      error: "401 unauthorized"
+      auth: "Supabase Auth"
+    target_contract:
+      method: "Supabase Auth signInWithPassword; route guard"
+      notes: "Only administrators may access /admin/*."
+    semantic_divergence: []
+
+  - name: "Stripe Checkout"
+    unit: payments
+    type: rest
+    stability: frozen
+    source_loc: "README.md:186"
+    contract:
+      method: "POST"
+      path: "/api/payments/checkout"
+      request: "appointmentId, amount, currency"
+      response: "checkoutUrl"
+      error: "400 invalid request; 409 appointment unavailable"
+      auth: "server secret"
+    target_contract:
+      method: "POST /api/payments/checkout"
+      notes: "Create Stripe Checkout only for a valid appointment."
+    semantic_divergence:
+      - field: "amount"
+        issue: "Stripe expects integer minor units; never send a floating-point major-unit amount."
+        source_loc: "README.md:186"
+
+  - name: "Stripe webhook"
+    unit: payments
+    type: rest
+    stability: frozen
+    source_loc: "README.md:186"
+    contract:
+      method: "POST"
+      path: "/api/payments/webhook"
+      request: "signed Stripe event"
+      response: "2xx acknowledged or 4xx signature failure"
+      error: "400 invalid signature; 500 processing failure"
+      auth: "Stripe signature"
+    target_contract:
+      method: "POST /api/payments/webhook"
+      notes: "Verify signature and make payment processing idempotent."
+    semantic_divergence:
+      - field: "event"
+        issue: "Handle duplicate delivery and process payment events once."
+        source_loc: "README.md:186"
+
+  - name: "Transactional email"
+    unit: notifications
+    type: sdk
+    stability: must_preserve
+    source_loc: "README.md:202"
+    contract:
+      method: "send"
+      path: "Resend"
+      request: "recipient, subject, template, appointment data"
+      response: "provider message id"
+      error: "retryable provider failure or permanent validation failure"
+      auth: "Resend API key"
+    target_contract:
+      method: "Resend send API"
+      notes: "Send confirmation, cancellation and reminder emails."
+    semantic_divergence: []

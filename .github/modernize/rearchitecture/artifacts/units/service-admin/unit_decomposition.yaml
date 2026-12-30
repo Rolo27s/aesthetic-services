@@ -1,0 +1,7 @@
+unit: service-admin
+commit: false
+candidate_splits:
+  - id: "README.md:43"
+    drivers: [concern_split]
+    rationale: "Service CRUD and public catalog rendering are separate read/write concerns."
+    source_slice: {file: "README.md", lines: [43, 52]}

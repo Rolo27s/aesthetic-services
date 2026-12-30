@@ -1,0 +1,15 @@
+unit: public-site
+bindings:
+  - type: route-declaration
+    name: "/"
+    source_loc: "README.md:31"
+    target: "PublicSite"
+    must_appear_in_target: true
+    notes: "Home route must include responsive salon identity and a reserve call to action."
+runtime_config:
+  - key: "VITE_APP_URL"
+    source_loc: "README.md:119"
+    source: env
+    default_value: ""
+    must_appear_in_target: true
+    notes: "Public application base URL."

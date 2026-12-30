@@ -1,0 +1,38 @@
+unit: notifications
+side_effects:
+  - source_loc: "README.md:202"
+    effect: "Send confirmation email after creation."
+    must_preserve: true
+  - source_loc: "README.md:202"
+    effect: "Send cancellation or change notification after an appointment lifecycle change."
+    must_preserve: true
+  - source_loc: "README.md:202"
+    effect: "Send an upcoming appointment reminder."
+    must_preserve: true
+branches:
+  - source_loc: "README.md:202"
+    condition: "Provider delivery succeeds"
+    behavior: "Record or acknowledge successful dispatch."
+    must_preserve: true
+  - source_loc: "README.md:202"
+    condition: "Provider delivery fails"
+    behavior: "Retry safely or expose a permanent validation failure."
+    must_preserve: true
+error_paths:
+  - source_loc: "README.md:202"
+    trigger: "Invalid email recipient"
+    outcome: "Record permanent validation failure."
+    contract: "permanent provider validation error"
+    must_preserve: true
+  - source_loc: "README.md:202"
+    trigger: "Resend unavailable"
+    outcome: "Retry without duplicating or changing the appointment."
+    contract: "retryable provider error"
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "README.md:202"
+    scope: "Email dispatch is outside the appointment database transaction."
+    isolation: "not applicable"
+    must_preserve: true

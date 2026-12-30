@@ -1,0 +1,11 @@
+unit: booking-flow
+commit: false
+candidate_splits:
+  - id: "README.md:31"
+    drivers: [concern_split, data_ownership_split]
+    rationale: "Customer collection, availability selection and appointment persistence are distinct concerns with a shared transaction boundary."
+    source_slice: {file: "README.md", lines: [31, 42]}
+  - id: "README.md:186"
+    drivers: [protocol_split, lifecycle_split]
+    rationale: "Payment is an external protocol that can be added after the core reservation is independently validated."
+    source_slice: {file: "README.md", lines: [186, 201]}

@@ -1,0 +1,27 @@
+unit: public-site
+side_effects:
+  - source_loc: "README.md:31"
+    effect: "Read public salon identity and navigation data."
+    must_preserve: true
+branches:
+  - source_loc: "README.md:31"
+    condition: "Public content is loading"
+    behavior: "Show a loading state and then render the page."
+    must_preserve: true
+  - source_loc: "README.md:31"
+    condition: "Public content cannot be loaded"
+    behavior: "Show a visible error state without exposing private data."
+    must_preserve: true
+error_paths:
+  - source_loc: "README.md:31"
+    trigger: "Missing public configuration"
+    outcome: "Show a safe configuration error."
+    contract: "user-visible error"
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "README.md:31"
+    scope: "No transaction; reads public presentation data."
+    isolation: "not applicable"
+    must_preserve: false

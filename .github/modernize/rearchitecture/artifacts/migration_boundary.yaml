@@ -1,0 +1,41 @@
+user_intent:
+  raw_request: "Generate the architecture for developing the Estetica booking project."
+  inferred_acceptance:
+    - "README.md is the source of truth"
+    - "React/Vite frontend"
+    - "Supabase backend"
+    - "Stripe Checkout and Resend"
+    - "Cloudflare Pages deployment"
+  cleanup_required: false
+strategy: minimal_runtime
+runtime_reachable:
+  - "src/app"
+  - "src/pages"
+  - "src/features"
+  - "src/components"
+  - "src/lib"
+  - "src/types"
+  - "supabase/migrations"
+  - "supabase/functions"
+must_rewrite:
+  - path: "src/app"
+    reason: "Frontend application entrypoint and router."
+  - path: "src/pages"
+    reason: "Public and protected externally triggerable routes."
+  - path: "src/features"
+    reason: "All README-defined booking and administration behavior."
+  - path: "src/components"
+    reason: "Responsive shared UI required by public and admin units."
+  - path: "src/lib"
+    reason: "Supabase, provider and configuration wiring."
+  - path: "src/types"
+    reason: "Domain types for entities in the README data model."
+  - path: "supabase/migrations"
+    reason: "Database schema and RLS implementation."
+  - path: "supabase/functions"
+    reason: "Conflict-safe booking and payment webhook operations."
+copy_as_is: []
+legacy_allowed_to_remain: []
+defer_cleanup: []
+full_rewrite_reason: null
+implementation_rule: "Implementation scope is must_rewrite. The README, not source anchors, defines the product behavior."

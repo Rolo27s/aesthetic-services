@@ -1,0 +1,27 @@
+unit: catalog
+side_effects:
+  - source_loc: "README.md:31"
+    effect: "Read and render public services and prices."
+    must_preserve: true
+branches:
+  - source_loc: "README.md:31"
+    condition: "No services are configured"
+    behavior: "Show an empty catalog state."
+    must_preserve: true
+  - source_loc: "README.md:31"
+    condition: "User selects a service"
+    behavior: "Continue to booking with the service preselected."
+    must_preserve: true
+error_paths:
+  - source_loc: "README.md:31"
+    trigger: "Catalog request fails"
+    outcome: "Show a retryable public error."
+    contract: "visible error state"
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "README.md:31"
+    scope: "No transaction."
+    isolation: "not applicable"
+    must_preserve: false

@@ -1,0 +1,27 @@
+unit: payments
+bindings:
+  - type: route-declaration
+    name: "/api/payments/checkout"
+    source_loc: "README.md:186"
+    target: "PaymentCheckout"
+    must_appear_in_target: true
+    notes: "Server-side Stripe session creation."
+  - type: route-declaration
+    name: "/api/payments/webhook"
+    source_loc: "README.md:186"
+    target: "PaymentWebhook"
+    must_appear_in_target: true
+    notes: "Server-side signed webhook receiver."
+runtime_config:
+  - key: "STRIPE_SECRET_KEY"
+    source_loc: "README.md:186"
+    source: env
+    default_value: ""
+    must_appear_in_target: true
+    notes: "Stripe secret key; backend only."
+  - key: "STRIPE_WEBHOOK_SECRET"
+    source_loc: "README.md:186"
+    source: env
+    default_value: ""
+    must_appear_in_target: true
+    notes: "Webhook signature secret; backend only."

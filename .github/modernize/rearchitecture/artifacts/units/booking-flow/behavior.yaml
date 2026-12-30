@@ -1,0 +1,39 @@
+unit: booking-flow
+side_effects:
+  - source_loc: "README.md:31"
+    effect: "Create a customer and appointment only after backend availability validation."
+    must_preserve: true
+  - source_loc: "README.md:202"
+    effect: "Trigger confirmation email after a valid reservation."
+    must_preserve: true
+branches:
+  - source_loc: "README.md:31"
+    condition: "Customer selects a service"
+    behavior: "Load eligible staff and available slots."
+    must_preserve: true
+  - source_loc: "README.md:31"
+    condition: "A slot becomes unavailable"
+    behavior: "Reject with 409 conflict and refresh availability."
+    must_preserve: true
+  - source_loc: "README.md:31"
+    condition: "Customer chooses payment"
+    behavior: "Create Stripe Checkout and link it to the appointment."
+    must_preserve: true
+error_paths:
+  - source_loc: "README.md:31"
+    trigger: "Invalid or missing customer data"
+    outcome: "Return 400 and preserve entered valid fields."
+    contract: "400 validation"
+    must_preserve: true
+  - source_loc: "README.md:31"
+    trigger: "Overlapping or stale slot"
+    outcome: "Return 409 conflict and refresh available slots."
+    contract: "409 conflict"
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "README.md:31"
+    scope: "Atomic slot lock, customer lookup/create and appointment insert."
+    isolation: "Database serializable or equivalent conflict-safe uniqueness."
+    must_preserve: true

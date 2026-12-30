@@ -1,0 +1,9 @@
+unit: service-admin
+bindings:
+  - type: route-declaration
+    name: "/admin/servicios"
+    source_loc: "README.md:43"
+    target: "ServiceAdmin"
+    must_appear_in_target: true
+    notes: "Protected service and price management."
+runtime_config: []

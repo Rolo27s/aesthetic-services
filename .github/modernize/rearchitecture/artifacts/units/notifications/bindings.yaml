@@ -1,0 +1,15 @@
+unit: notifications
+bindings:
+  - type: listener
+    name: "appointment-confirmation"
+    source_loc: "README.md:202"
+    target: "Appointment lifecycle handler"
+    must_appear_in_target: true
+    notes: "Confirmation, cancellation and reminder dispatch."
+runtime_config:
+  - key: "RESEND_API_KEY"
+    source_loc: "README.md:202"
+    source: env
+    default_value: ""
+    must_appear_in_target: true
+    notes: "Resend secret key; backend only."

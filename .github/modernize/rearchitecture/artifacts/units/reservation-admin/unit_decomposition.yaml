@@ -1,0 +1,7 @@
+unit: reservation-admin
+commit: false
+candidate_splits:
+  - id: "README.md:43"
+    drivers: [execution_model_split, concern_split]
+    rationale: "Calendar presentation and mutable appointment operations have distinct interactions and may evolve separately."
+    source_slice: {file: "README.md", lines: [43, 52]}

@@ -1,0 +1,7 @@
+unit: payments
+commit: false
+candidate_splits:
+  - id: "README.md:186"
+    drivers: [protocol_split, lifecycle_split]
+    rationale: "Checkout session creation and webhook event processing use separate external protocols and failure lifecycles."
+    source_slice: {file: "README.md", lines: [186, 201]}

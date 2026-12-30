@@ -1,0 +1,90 @@
+modules:
+  - name: supabase-client
+    kind: config
+    source_loc: "README.md:16"
+    used_by_units: [public-site, catalog, booking-flow, admin-auth, reservation-admin, service-admin, staff-availability, payments]
+    fields:
+      - name: publicClient
+        type: "SupabaseClient"
+      - name: authClient
+        type: "SupabaseClient"
+      - name: adminClient
+        type: "SupabaseClient"
+      - name: createSecureAppointment
+        type: "(input: AppointmentInput) => Promise<Appointment>"
+    god_class: false
+    split_candidate: false
+    migration_strategy: extract
+    notes: "Centralize environment configuration and separate public, authenticated and server operations."
+
+  - name: domain-types
+    kind: dto
+    source_loc: "README.md:63"
+    used_by_units: [catalog, booking-flow, reservation-admin, service-admin, staff-availability, payments, notifications]
+    fields:
+      - name: Service
+        type: "interface"
+      - name: Staff
+        type: "interface"
+      - name: Customer
+        type: "interface"
+      - name: Appointment
+        type: "interface"
+      - name: Availability
+        type: "interface"
+      - name: Payment
+        type: "interface"
+    god_class: false
+    split_candidate: false
+    migration_strategy: extract
+    notes: "Shared DTO and entity shapes must match the README data model."
+
+  - name: auth-session
+    kind: store
+    source_loc: "README.md:43"
+    used_by_units: [admin-auth, reservation-admin, service-admin, staff-availability]
+    fields:
+      - name: session
+        type: "Session|null"
+      - name: getUser
+        type: "() => Promise<User|null>"
+      - name: signOut
+        type: "() => Promise<void>"
+    god_class: false
+    split_candidate: false
+    migration_strategy: wrap
+    notes: "Supabase Auth session is the source of truth for protected routes."
+
+  - name: availability-store
+    kind: store
+    source_loc: "README.md:31"
+    used_by_units: [booking-flow, staff-availability]
+    fields:
+      - name: getAvailableSlots
+        type: "(staffId, range) => Promise<Availability[]>"
+      - name: reserveSlot
+        type: "(input: AppointmentInput) => Promise<Appointment>"
+      - name: setAvailability
+        type: "(availability: Availability[]) => Promise<void>"
+      - name: blockPeriod
+        type: "(staffId, startAt, endAt) => Promise<void>"
+    god_class: false
+    split_candidate: false
+    migration_strategy: extract
+    notes: "Availability writes and reads must preserve the atomic booking boundary."
+
+  - name: ui-components
+    kind: utility
+    source_loc: "README.md:31"
+    used_by_units: [public-site]
+    fields:
+      - name: PageLayout
+        type: "React component"
+      - name: Button
+        type: "React component"
+      - name: StatusMessage
+        type: "React component"
+    god_class: false
+    split_candidate: false
+    migration_strategy: extract
+    notes: "Reusable responsive components for public and later admin surfaces."

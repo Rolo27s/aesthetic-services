@@ -1,0 +1,15 @@
+unit: staff-availability
+bindings:
+  - type: route-declaration
+    name: "/admin/profesionales"
+    source_loc: "README.md:43"
+    target: "StaffAdmin"
+    must_appear_in_target: true
+    notes: "Protected staff management."
+  - type: route-declaration
+    name: "/admin/disponibilidad"
+    source_loc: "README.md:43"
+    target: "AvailabilityAdmin"
+    must_appear_in_target: true
+    notes: "Protected availability and holiday management."
+runtime_config: []

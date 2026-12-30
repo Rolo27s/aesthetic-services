@@ -1,0 +1,193 @@
+units:
+  - name: public-site
+    trigger: page
+    trigger_detail: "GET /"
+    source_anchors:
+      - path: README.md
+        line: 31
+    exported_signature:
+      - method: "Page PublicSite"
+        source_loc: "README.md:31"
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: catalog
+        via: "public navigation and service content"
+    shared_refs:
+      - module: ui-components
+        used_fields: [Button, PageLayout, StatusMessage]
+      - module: supabase-client
+        used_fields: [publicClient]
+
+  - name: catalog
+    trigger: page
+    trigger_detail: "GET /servicios"
+    source_anchors:
+      - path: README.md
+        line: 31
+    exported_signature:
+      - method: "Page Catalog"
+        source_loc: "README.md:31"
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: booking-flow
+        via: "reserve button"
+    shared_refs:
+      - module: supabase-client
+        used_fields: [publicClient]
+      - module: domain-types
+        used_fields: [Service]
+
+  - name: booking-flow
+    trigger: page
+    trigger_detail: "GET /reservar"
+    source_anchors:
+      - path: README.md
+        line: 31
+    exported_signature:
+      - method: "POST /api/appointments"
+        source_loc: "README.md:31"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: payments
+        via: "optional checkout session"
+      - unit: notifications
+        via: "appointment lifecycle"
+    shared_refs:
+      - module: supabase-client
+        used_fields: [publicClient, createSecureAppointment]
+      - module: availability-store
+        used_fields: [getAvailableSlots, reserveSlot]
+      - module: domain-types
+        used_fields: [Service, Staff, Customer, Appointment]
+
+  - name: admin-auth
+    trigger: route
+    trigger_detail: "GET /login and protected /admin/* routes"
+    source_anchors:
+      - path: README.md
+        line: 43
+    exported_signature:
+      - method: "GET /admin/*"
+        source_loc: "README.md:43"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: auth-session
+        used_fields: [session, getUser, signOut]
+      - module: supabase-client
+        used_fields: [authClient]
+
+  - name: reservation-admin
+    trigger: page
+    trigger_detail: "GET /admin/reservas"
+    source_anchors:
+      - path: README.md
+        line: 43
+    exported_signature:
+      - method: "Page ReservationAdmin"
+        source_loc: "README.md:43"
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: admin-auth
+        via: "protected route"
+    shared_refs:
+      - module: auth-session
+        used_fields: [session, getUser]
+      - module: domain-types
+        used_fields: [Appointment, Customer, Service, Staff]
+      - module: supabase-client
+        used_fields: [adminClient]
+
+  - name: service-admin
+    trigger: page
+    trigger_detail: "GET /admin/servicios"
+    source_anchors:
+      - path: README.md
+        line: 43
+    exported_signature:
+      - method: "Page ServiceAdmin"
+        source_loc: "README.md:43"
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: admin-auth
+        via: "protected route"
+    shared_refs:
+      - module: auth-session
+        used_fields: [session]
+      - module: domain-types
+        used_fields: [Service]
+      - module: supabase-client
+        used_fields: [adminClient]
+
+  - name: staff-availability
+    trigger: page
+    trigger_detail: "GET /admin/profesionales and GET /admin/disponibilidad"
+    source_anchors:
+      - path: README.md
+        line: 43
+    exported_signature:
+      - method: "Page StaffAvailability"
+        source_loc: "README.md:43"
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: admin-auth
+        via: "protected route"
+      - unit: booking-flow
+        via: "availability and staff selections"
+    shared_refs:
+      - module: auth-session
+        used_fields: [session]
+      - module: availability-store
+        used_fields: [setAvailability, blockPeriod]
+      - module: supabase-client
+        used_fields: [adminClient]
+      - module: domain-types
+        used_fields: [Staff, Availability]
+
+  - name: payments
+    trigger: handler
+    trigger_detail: "POST /api/payments/checkout and POST /api/payments/webhook"
+    source_anchors:
+      - path: README.md
+        line: 186
+    exported_signature:
+      - method: "POST /api/payments/checkout"
+        source_loc: "README.md:186"
+        stability: frozen
+      - method: "POST /api/payments/webhook"
+        source_loc: "README.md:186"
+        stability: frozen
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: booking-flow
+        via: "linked appointment"
+    shared_refs:
+      - module: supabase-client
+        used_fields: [adminClient]
+      - module: domain-types
+        used_fields: [Payment, Appointment]
+
+  - name: notifications
+    trigger: handler
+    trigger_detail: "appointment created, cancelled or reminder due"
+    source_anchors:
+      - path: README.md
+        line: 202
+    exported_signature:
+      - method: "notification-send-confirmation/cancellation/reminder"
+        source_loc: "README.md:202"
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: booking-flow
+        via: "appointment lifecycle"
+    shared_refs:
+      - module: domain-types
+        used_fields: [Appointment, Customer, Service]

@@ -1,0 +1,15 @@
+unit: admin-auth
+bindings:
+  - type: route-declaration
+    name: "/login"
+    source_loc: "README.md:43"
+    target: "Login"
+    must_appear_in_target: true
+    notes: "Public login route."
+  - type: interceptor
+    name: "AdminRouteGuard"
+    source_loc: "README.md:43"
+    target: "/admin/*"
+    must_appear_in_target: true
+    notes: "Redirect unauthenticated users and rely on RLS for server-side enforcement."
+runtime_config: []

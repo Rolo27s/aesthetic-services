@@ -1,0 +1,30 @@
+flows:
+  - name: "Admin authentication session"
+    medium: jwt-claim
+    key: "supabase-auth-session"
+    writer:
+      unit: admin-auth
+      source_loc: "README.md:43"
+    reader:
+      unit: reservation-admin
+      source_loc: "README.md:43"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Authenticate as admin and verify protected data remains accessible after refresh."
+    notes: "Admin session is shared by all protected administration units."
+
+  - name: "Public availability into booking"
+    medium: database
+    key: "availability-and-appointments"
+    writer:
+      unit: staff-availability
+      source_loc: "README.md:43"
+    reader:
+      unit: booking-flow
+      source_loc: "README.md:31"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Create and block availability, then verify public booking options change immediately."
+    notes: "Backend validation must remain authoritative even if the UI becomes stale."

@@ -1,0 +1,30 @@
+unit: reservation-admin
+side_effects:
+  - source_loc: "README.md:43"
+    effect: "Create, change or cancel appointments."
+    must_preserve: true
+  - source_loc: "README.md:202"
+    effect: "Lifecycle actions trigger the notification unit."
+    must_preserve: true
+branches:
+  - source_loc: "README.md:43"
+    condition: "Admin selects daily, weekly or monthly view"
+    behavior: "Render the requested calendar view."
+    must_preserve: true
+  - source_loc: "README.md:43"
+    condition: "Changing or creating an appointment overlaps availability"
+    behavior: "Reject the change and show conflict."
+    must_preserve: true
+error_paths:
+  - source_loc: "README.md:43"
+    trigger: "Administrator lacks permission"
+    outcome: "Return 401/403 and do not expose private data."
+    contract: "401/403"
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary:
+    source_loc: "README.md:43"
+    scope: "Appointment change and availability update must be atomic."
+    isolation: "Database conflict-safe constraint or transaction."
+    must_preserve: true

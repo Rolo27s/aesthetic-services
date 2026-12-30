@@ -1,0 +1,7 @@
+unit: notifications
+commit: false
+candidate_splits:
+  - id: "README.md:202"
+    drivers: [protocol_split, lifecycle_split]
+    rationale: "Confirmation, cancellation and scheduled reminder dispatch can share templates but have distinct lifecycle triggers."
+    source_slice: {file: "README.md", lines: [202, 211]}

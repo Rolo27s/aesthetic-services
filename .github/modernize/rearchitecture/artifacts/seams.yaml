@@ -1,0 +1,42 @@
+seams:
+  - id: "README.md:186"
+    description: "React booking flow delegates payment and signed event processing to Stripe."
+    source: inferred
+    cut_between:
+      migrated_side: payments
+      frozen_side: stripe
+    protocol_shift: {from: "Stripe SDK/HTTPS", to: "REST API/webhook"}
+    frozen_side_rule: "Stripe provider configuration and API behavior MUST NOT be reimplemented locally."
+    bridge_points:
+      - at: "payments checkout handler"
+        from_form: "Appointment + amount"
+        to_form: "Stripe Checkout Session"
+        mapping_rule: "Convert appointmentId and amount into a Stripe Checkout session; use integer minor units and return the hosted URL."
+        edge_cases:
+          - "Duplicate webhook delivery must be processed once."
+          - "Invalid signatures return 400."
+          - "Canceled checkout leaves appointment unconfirmed."
+        idempotency_retry: "Use Stripe event ids and appointment ids as idempotency keys."
+        fallback: "Return a retryable provider error without marking the payment successful."
+        must_preserve: true
+
+  - id: "README.md:202"
+    description: "Appointment lifecycle emits transactional email through Resend."
+    source: inferred
+    cut_between:
+      migrated_side: notifications
+      frozen_side: resend
+    protocol_shift: {from: "Resend SDK/HTTPS", to: "appointment lifecycle events"}
+    frozen_side_rule: "Resend provider behavior MUST NOT be reimplemented locally."
+    bridge_points:
+      - at: "notifications lifecycle handler"
+        from_form: "Appointment, Customer and Service"
+        to_form: "Resend send request"
+        mapping_rule: "Map recipient, subject and template variables to the Resend send API."
+        edge_cases:
+          - "Provider timeout is retryable."
+          - "Invalid recipient is a permanent validation error."
+          - "Duplicate lifecycle events must not send duplicate emails."
+        idempotency_retry: "Use appointment lifecycle event id as the deduplication key."
+        fallback: "Record a retryable notification failure and do not cancel the appointment."
+        must_preserve: true
