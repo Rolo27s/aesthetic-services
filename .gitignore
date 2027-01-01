@@ -23,9 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 
+#Supabase
+.supabase/.temp
+
 # Otros
 __pycache__
 .agents
 .github
 .venv
-node_modules

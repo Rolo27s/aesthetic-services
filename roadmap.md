@@ -1,6 +1,6 @@
 # Estetica - Plataforma de reservas para peluquería
 
-Aplicación web propia y responsive para que una peluquería pueda mostrar sus servicios y permitir que los clientes realicen reservas sin depender de marketplaces como Booksy.
+Aplicación web propia y responsive para que un centro de estética pueda mostrar sus servicios y permitir que los clientes realicen reservas sin depender de marketplaces como Booksy.
 
 ## Objetivo
 
@@ -102,16 +102,16 @@ git branch -M main
 npx create-vite@latest . --template react   
 npm install
 npm install @supabase/supabase-js @supabase/ssr
-git remote add origin <URL_DEL_REPOSITORIO>
+git remote add origin https://github.com/Rolo27s/aesthetic-services.git
 git add .
-git commit -m "Initial project setup"
+git commit -m "first commit"
 git push -u origin main
 ```
 
 Si el proyecto ya existe en GitHub, clónalo y trabaja desde una rama por funcionalidad.
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/Rolo27s/aesthetic-services.git
 cd estetica
 npm install
 ```

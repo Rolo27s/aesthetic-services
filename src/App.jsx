@@ -1,121 +1,206 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
+const SERVICES = [
+  {
+    id: 'corte-mujer',
+    name: 'Corte Mujer',
+    durationMinutes: 45,
+    priceCents: 2500,
+    description: 'Corte personalizado con asesoramiento de estilo.',
+  },
+  {
+    id: 'color-raiz',
+    name: 'Color Raíz',
+    durationMinutes: 90,
+    priceCents: 3800,
+    description: 'Aplicación de color en raíz y acabado suave.',
+  },
+  {
+    id: 'peinado-evento',
+    name: 'Peinado Evento',
+    durationMinutes: 60,
+    priceCents: 3200,
+    description: 'Peinado de larga duración para eventos especiales.',
+  },
+]
+
+const STAFF = [
+  { id: 'laura-martin', name: 'Laura Martín' },
+  { id: 'ana-gomez', name: 'Ana Gómez' },
+]
+
+function formatPrice(cents) {
+  return new Intl.NumberFormat('es-ES', {
+    style: 'currency',
+    currency: 'EUR',
+  }).format(cents / 100)
+}
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [serviceId, setServiceId] = useState(SERVICES[0].id)
+  const [staffId, setStaffId] = useState(STAFF[0].id)
+  const [date, setDate] = useState('')
+  const [time, setTime] = useState('')
+  const [customerName, setCustomerName] = useState('')
+  const [customerPhone, setCustomerPhone] = useState('')
+  const [customerEmail, setCustomerEmail] = useState('')
+  const [notes, setNotes] = useState('')
+  const [statusMessage, setStatusMessage] = useState('')
+
+  const selectedService = useMemo(
+    () => SERVICES.find((service) => service.id === serviceId) ?? SERVICES[0],
+    [serviceId],
+  )
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+
+    if (!date || !time || !customerName || !customerPhone) {
+      setStatusMessage('Completa fecha, hora, nombre y teléfono.')
+      return
+    }
+
+    setStatusMessage(
+      'Reserva preparada en UI. Siguiente paso: conectar este formulario al RPC create_appointment de Supabase.',
+    )
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
+    <main className="app">
+      <header className="hero">
+        <div className="hero-copy">
+          <p className="eyebrow">Estética en Málaga</p>
+          <h1>Reserva tu cita online en 1 minuto</h1>
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            Elige servicio, profesional y horario disponible. Confirmación clara
+            y experiencia pensada para móvil.
           </p>
+          <a className="cta" href="#booking">
+            Reservar ahora
+          </a>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div className="hero-media">
+          <img src={heroImg} alt="Centro de estética" />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+      </header>
+
+      <section className="section">
+        <h2>Servicios</h2>
+        <div className="services-grid">
+          {SERVICES.map((service) => (
+            <article key={service.id} className="card">
+              <h3>{service.name}</h3>
+              <p>{service.description}</p>
+              <p className="meta">
+                {service.durationMinutes} min · {formatPrice(service.priceCents)}
+              </p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <section className="section" id="booking">
+        <h2>Reserva tu cita</h2>
+        <form className="booking-form" onSubmit={handleSubmit}>
+          <label>
+            Servicio
+            <select
+              value={serviceId}
+              onChange={(event) => setServiceId(event.target.value)}
+            >
+              {SERVICES.map((service) => (
+                <option key={service.id} value={service.id}>
+                  {service.name} ({service.durationMinutes} min)
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Profesional
+            <select
+              value={staffId}
+              onChange={(event) => setStaffId(event.target.value)}
+            >
+              {STAFF.map((staff) => (
+                <option key={staff.id} value={staff.id}>
+                  {staff.name}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            Fecha
+            <input
+              type="date"
+              value={date}
+              onChange={(event) => setDate(event.target.value)}
+            />
+          </label>
+
+          <label>
+            Hora
+            <input
+              type="time"
+              value={time}
+              onChange={(event) => setTime(event.target.value)}
+            />
+          </label>
+
+          <label>
+            Nombre y apellidos
+            <input
+              type="text"
+              placeholder="María Pérez"
+              value={customerName}
+              onChange={(event) => setCustomerName(event.target.value)}
+            />
+          </label>
+
+          <label>
+            Teléfono
+            <input
+              type="tel"
+              placeholder="+34 600 000 000"
+              value={customerPhone}
+              onChange={(event) => setCustomerPhone(event.target.value)}
+            />
+          </label>
+
+          <label>
+            Email (opcional)
+            <input
+              type="email"
+              placeholder="maria@email.com"
+              value={customerEmail}
+              onChange={(event) => setCustomerEmail(event.target.value)}
+            />
+          </label>
+
+          <label>
+            Notas (opcional)
+            <textarea
+              rows={3}
+              placeholder="Detalles de la cita"
+              value={notes}
+              onChange={(event) => setNotes(event.target.value)}
+            />
+          </label>
+
+          <div className="booking-summary">
+            <strong>Resumen:</strong> {selectedService.name} ·{' '}
+            {formatPrice(selectedService.priceCents)} · {selectedService.durationMinutes}{' '}
+            min
+          </div>
+
+          <button type="submit">Solicitar reserva</button>
+          {statusMessage && <p className="status">{statusMessage}</p>}
+        </form>
+      </section>
+    </main>
   )
 }
 
