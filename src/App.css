@@ -115,10 +115,101 @@
   cursor: pointer;
 }
 
+.booking-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .status {
   margin: 0;
   font-size: 0.95rem;
   color: #065f46;
+}
+
+.status.error {
+  color: #b91c1c;
+}
+
+.admin-login-form,
+.admin-panel {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.admin-login-form label,
+.admin-toolbar label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+}
+
+.admin-login-form input,
+.admin-toolbar input {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+}
+
+.admin-login-form button,
+.admin-toolbar button,
+.status-actions button {
+  background: #111827;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-toolbar {
+  display: grid;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+}
+
+.admin-toolbar p {
+  margin: 0;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.week-range {
+  margin: 0;
+  font-weight: 600;
+}
+
+.appointments-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.appointment-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem;
+}
+
+.appointment-card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.status-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.status-actions .danger {
+  background: #b91c1c;
 }
 
 @media (min-width: 860px) {
@@ -140,5 +231,10 @@
   .booking-form button,
   .status {
     grid-column: 1 / -1;
+  }
+
+  .admin-toolbar {
+    grid-template-columns: 1fr auto;
+    align-items: end;
   }
 }

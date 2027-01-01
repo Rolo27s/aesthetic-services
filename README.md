@@ -14,3 +14,32 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+# Estética · Frontend (React + Vite)
+
+## Desarrollo local
+
+Instalar dependencias:
+
+```bash
+npm install
+```
+
+Levantar servidor de Vite:
+
+```bash
+npx vite --host 127.0.0.1 --port 5173
+```
+
+URL local:
+
+```text
+http://127.0.0.1:5173/
+```
+
+Comandos útiles:
+
+```bash
+npm run build
+npm run preview
+```
